@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AELIS Training</title>
 <meta name="description" content="AELIS Training: l'app della personal trainer per seguire clienti, schede, allenamenti e progressi.">
-<meta name="theme-color" content="#000E29">
+<meta name="theme-color" content="#E9EFFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1838" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -19,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Nunito:wght@400..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Layout: guida del prototipo a sinistra (solo desktop), app mobile-first in colonna da 480px, barra di navigazione in basso, festa di fine allenamento a schermo intero */
 :root{
@@ -572,6 +573,101 @@ ol.steps a{color:var(--accent-ink)}
 .scrolly{max-height:56vh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
 .sec-mini{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 #ep-search .li .chip{flex:none}
+/* ===== Stile "Clay 3D morbido" (dic 2026): superfici gonfie, ombre doppie, tocchi elastici ===== */
+:root{
+  --bg:#E9EFFB; --surface:#E2EAF8; --tint:#DCE7FA; --line:#D3DEF2;
+  --clay:#EEF3FD; --clay-dk:#C3CFE6; --clay-lt:#FFFFFF;
+  --clay-out:8px 8px 18px var(--clay-dk),-8px -8px 18px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .55);
+  --clay-sm:4px 4px 10px var(--clay-dk),-4px -4px 10px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .55);
+  --clay-in:inset 3px 3px 7px var(--clay-dk),inset -3px -3px 7px var(--clay-lt);
+  --clay-btn:linear-gradient(145deg,#4B4BFF,#2020D8);
+  --clay-btn-sh:6px 8px 16px rgb(41 41 253 / .35),inset 3px 3px 8px rgb(255 255 255 / .28),inset -4px -4px 10px rgb(0 0 80 / .28);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --shadow:var(--clay-out);
+  --display:'Nunito',system-ui,sans-serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:26px; --r-sm:20px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1838; --surface:#0C1D44; --tint:#12285A; --line:#16306A;
+  --clay:#0F2149; --clay-dk:#050D22; --clay-lt:#1A3672;
+  --clay-out:8px 8px 18px var(--clay-dk),-6px -6px 16px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .05);
+  --clay-sm:4px 4px 10px var(--clay-dk),-3px -3px 9px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .05);
+  --shadow:var(--clay-out)}}
+:root[data-theme="dark"]{
+  --bg:#0A1838; --surface:#0C1D44; --tint:#12285A; --line:#16306A;
+  --clay:#0F2149; --clay-dk:#050D22; --clay-lt:#1A3672;
+  --clay-out:8px 8px 18px var(--clay-dk),-6px -6px 16px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .05);
+  --clay-sm:4px 4px 10px var(--clay-dk),-3px -3px 9px var(--clay-lt),inset 0 0 0 1px rgb(255 255 255 / .05);
+  --shadow:var(--clay-out)}
+body{font-weight:500}
+.hello,.h2,.big{font-weight:900;letter-spacing:-.01em}
+h3{font-weight:800}
+/* superfici in rilievo */
+.card,.kpi,.list,.ex,.feed{background:var(--clay);border-color:transparent;box-shadow:var(--clay-out)}
+.card.flat,.card.pink{background:var(--tint);box-shadow:var(--clay-sm)}
+.card.night,.hero.night{border-color:transparent;box-shadow:10px 12px 26px rgb(0 14 41 / .35),inset 3px 3px 10px rgb(255 255 255 / .1),inset -6px -6px 14px rgb(0 0 0 / .3)}
+.hero{border-radius:32px;border-color:transparent;background:var(--clay);box-shadow:var(--clay-out)}
+.li{border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.li:active{background:color-mix(in srgb,var(--clay-dk) 18%,transparent)}
+.av{box-shadow:var(--clay-sm)}
+/* tasti: gonfi, si schiacciano quando li premi */
+.btn{background:var(--clay);border-color:transparent;box-shadow:var(--clay-sm);border-radius:18px;transition:transform .35s var(--spring),box-shadow .2s,background .2s}
+.btn:hover{border-color:transparent}
+.btn:active{transform:scale(.94,.9);box-shadow:var(--clay-in)}
+.btn.primary,.btn.rose{background:var(--clay-btn);border-color:transparent;color:#fff;box-shadow:var(--clay-btn-sh)}
+.btn.primary:active,.btn.rose:active{transform:scale(.94,.88);box-shadow:inset 4px 4px 10px rgb(0 0 80 / .4),inset -3px -3px 8px rgb(255 255 255 / .2)}
+.btn.ghost{box-shadow:none;background:none}
+.btn.ghost:active{box-shadow:var(--clay-in);background:var(--clay)}
+.btn.lg{border-radius:22px}
+.btn.sm{border-radius:14px}
+.btn.danger{box-shadow:6px 8px 16px rgb(220 38 38 / .3),inset 3px 3px 8px rgb(255 255 255 / .25)}
+.btn:disabled{box-shadow:none}
+/* campi "scavati" nella plastilina */
+.in,.setrow input{background:var(--clay);border-color:transparent;box-shadow:var(--clay-in);border-radius:16px}
+.in:focus,.setrow input:focus{outline:2px solid var(--accent-ink);outline-offset:1px}
+.chip{background:var(--clay);border-color:transparent;box-shadow:var(--clay-sm)}
+.chip.good,.chip.warn,.chip.crit,.chip.pink{box-shadow:none}
+.chip.alt{transition:transform .3s var(--spring)}
+.chip.alt:active{transform:scale(.92)}
+.seg,.segbar{background:var(--clay);border-color:transparent;box-shadow:var(--clay-in);padding:4px}
+.seg button,.segbar button{transition:transform .35s var(--spring),background .2s,color .2s}
+.seg button[aria-pressed="true"]{box-shadow:var(--clay-btn-sh);background:var(--clay-btn)}
+/* spunta della serie: un bottone morbido che diventa verde */
+.tick{background:var(--clay);border-color:transparent;box-shadow:var(--clay-sm);border-radius:14px}
+.tick[aria-pressed="true"]{background:linear-gradient(145deg,#22A35A,#15803D);box-shadow:4px 6px 12px rgb(21 128 61 / .35),inset 2px 2px 6px rgb(255 255 255 / .3)}
+.tick.pop{animation:squish .5s var(--spring)}
+@keyframes squish{30%{transform:scale(1.22,.82)}60%{transform:scale(.92,1.12)}100%{transform:none}}
+/* barra in basso: una pillola che galleggia */
+.nav{background:var(--clay);border-top:0;box-shadow:var(--clay-out);margin:0 12px calc(10px + env(safe-area-inset-bottom,0px));border-radius:30px;padding:6px 4px}
+.nav button{height:50px;border-radius:22px;margin:0 4px;transition:transform .35s var(--spring),box-shadow .25s}
+.nav button[aria-current="page"]{box-shadow:var(--clay-in);color:var(--accent-ink)}
+.nav button[aria-current="page"] .pill,.nav button[aria-current="page"] .me{animation:squish .55s var(--spring)}
+.nav button:active{transform:scale(.88,.84)}
+.nav .pill[data-n]::after{border-color:var(--clay)}
+.top{border-bottom-color:transparent;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.brand .tile{box-shadow:var(--clay-sm),inset 0 0 0 1px rgb(255 255 255 / .1);border-radius:12px}
+/* fogli, avvisi e allenamento */
+.sheet{background:var(--bg);border-radius:34px 34px 0 0;box-shadow:0 -10px 40px rgb(0 14 41 / .2)}
+.sheet .li,.sheet .list{background:var(--clay)}
+.toast{border-radius:20px;box-shadow:8px 10px 24px rgb(0 14 41 / .3);top:calc(70px + env(safe-area-inset-top,0px));bottom:auto}
+.note{background:var(--clay);border:0;box-shadow:var(--clay-in)}
+.bar{background:var(--clay);box-shadow:var(--clay-in)}
+.bar i{border-radius:8px;background:var(--clay-btn)}
+.ex.cur{box-shadow:var(--clay-out),0 0 0 3px var(--accent-ink)}
+.ex.alldone{box-shadow:var(--clay-out),0 0 0 2px var(--good)}
+.wkbar{background:var(--clay);border-top:0;box-shadow:var(--clay-out);border-radius:28px;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.restdock{border-radius:28px;box-shadow:10px 12px 26px rgb(0 14 41 / .35),inset 3px 3px 10px rgb(255 255 255 / .1),inset -6px -6px 14px rgb(0 0 0 / .3)}
+.restdock .btn{box-shadow:none;background:rgb(255 255 255 / .08)}
+.restdock .btn:active{transform:scale(.9)}
+.restctl{border:0;background:var(--clay);box-shadow:var(--clay-in)}
+.restctl button{background:var(--clay);box-shadow:var(--clay-sm);transition:transform .3s var(--spring)}
+.restctl button:active{transform:scale(.85)}
+.setchip{background:var(--clay);border-color:transparent;box-shadow:var(--clay-sm)}
+.coachband{box-shadow:10px 12px 26px rgb(0 14 41 / .3),inset 3px 3px 10px rgb(255 255 255 / .1)}
+/* entrata delle schermate: un piccolo rimbalzo */
+main.enter>*{animation:clayIn .55s var(--spring) both}
+@keyframes clayIn{from{opacity:.001;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
