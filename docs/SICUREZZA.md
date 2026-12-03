@@ -44,7 +44,7 @@ Il ruolo non si può cambiare dall'app: non esiste nessuna regola che lo permett
 - Consenso esplicito ai dati sulla salute al momento dell'iscrizione, con data salvata.
 - Note e limitazioni fisiche non arrivano mai nel telefono del cliente.
 - "Elimina cliente e dati" cancella davvero tutto, con conferma scrivendo il nome.
-- Informativa privacy pronta da completare (`privacy.html`).
+- Informativa privacy compilata (`privacy.html`, 3 dic 2026); da far verificare a un consulente.
 
 ## Da fare una volta (vedi GUIDA.md)
 - [ ] Verifica in due passaggi su GitHub, Supabase e Brevo.

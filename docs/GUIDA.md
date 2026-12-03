@@ -90,7 +90,7 @@ Questo passaggio funziona **una volta sola**: dopo, nessun altro può diventare 
 **Controllo:** ogni passo compare dall'altra parte dopo aver riaperto l'app.
 
 ## Passo 6 · Privacy, prima dei clienti veri
-1. Completa `privacy.html` (nome, contatti, date) e falla controllare da un consulente: l'app tratta dati sulla salute (sonno, stress, misure, limitazioni), che per legge richiedono il consenso esplicito. L'app lo chiede già all'iscrizione.
+1. `privacy.html` è compilata (titolare Alice Minan Flores, 3 dic 2026): falla comunque controllare da un consulente: l'app tratta dati sulla salute (sonno, stress, misure, limitazioni), che per legge richiedono il consenso esplicito. L'app lo chiede già all'iscrizione.
 2. I clienti scrivono ad Aelis nella **chat interna** dell'app: niente numeri di telefono da condividere.
 
 ## Cosa costa davvero
