@@ -9,6 +9,11 @@ const CM=TODAY.slice(0,7);const mAdd=(m,k)=>{const d=new Date(+m.slice(0,4),+m.s
 const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const GGS=['dom','lun','mar','mer','gio','ven','sab'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THK='aelis-theme';
+function applyTheme(t){const r=document.documentElement;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');}
+function getTheme(){try{return localStorage.getItem(THK)||'auto';}catch(e){return 'auto';}}
+applyTheme(getTheme());
+function themeHTML(){const t=getTheme();return '<section class="stack">'+'<h2 class="sec">Aspetto</h2><div class="segbar" role="group" aria-label="Tema">'+[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']].map(x=>'<button data-act="setTheme" data-v="'+x[0]+'" aria-pressed="'+(t===x[0])+'">'+x[1]+'</button>').join('')+'</div></section>';}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -931,7 +936,7 @@ function vAltro(){
  const nl=S.db.clients.filter(c=>stageOf2(c)==='prova'||needsOutcome(c)).length;
  const items=[['chats','msg','Messaggi','Chat private con i clienti',chatUnreadTotal()?'<span class="chip pink">'+chatUnreadTotal()+'</span>':''],['calendario','cal','Google Calendar','Le lezioni nel tuo calendario',''],['contatti','target','Prove gratuite','Contatti in prova e in attesa di decisione',nl?'<span class="chip pink">'+nl+'</span>':''],['libreria','book','Libreria esercizi',EX.length+' esercizi con note e muscoli',''],['ore','clock','Registro ore','Ingressi, uscite e totali',''],['automazioni','bolt','Automazioni','Messaggi e promemoria che partono da soli',ph('P1')],['sfide','trophy','Sfide di gruppo','Crea sfide e guarda le classifiche',ph('P2')],['programmati','send','Messaggi programmati','Scritti da te, inviati quando decidi',ph('P1')],['booking','link','Prenotazioni da Instagram','Anteprima della pagina pubblica',ph('Subito')],['info','info','Info prototipo','Cosa è simulato, ripristina i dati','']];
  const HIDE=['info','booking','automazioni'];
- return '<h1 class="h2">Altro</h1><div class="list">'+items.filter(x=>!REAL||HIDE.indexOf(x[0])<0).map(x=>'<button class="li" data-act="open" data-v="'+x[0]+'"><span class="av">'+ic(x[1],18)+'</span><span class="grow"><span class="t">'+x[2]+'</span><br><span class="s">'+x[3]+'</span></span>'+x[4]+chev()+'</button>').join('')+'</div>'+accountHTML();
+ return '<h1 class="h2">Altro</h1><div class="list">'+items.filter(x=>!REAL||HIDE.indexOf(x[0])<0).map(x=>'<button class="li" data-act="open" data-v="'+x[0]+'"><span class="av">'+ic(x[1],18)+'</span><span class="grow"><span class="t">'+x[2]+'</span><br><span class="s">'+x[3]+'</span></span>'+x[4]+chev()+'</button>').join('')+'</div>'+themeHTML()+accountHTML();
 }
 const STAGES=[['contattare','Da contattare'],['fissata','Prova fissata'],['svolta','Prova svolta'],['cliente','Diventati clienti'],['perso','Persi']];
 function vContatti(){return vClienti();}
@@ -1094,13 +1099,45 @@ function wkBar(){const w=S.ui.wk;const coach=isCoachWk();const tot=w.items.reduc
    '<div class="grow" style="min-width:0"><span class="xs rd-l">Recupero</span><br><span class="num restbig" id="rest-left">'+mmss(left)+'</span></div>'+
    '<button class="btn" data-act="restMinus" aria-label="Togli 15 secondi">−15</button><button class="btn" data-act="restPlus" aria-label="Aggiungi 15 secondi">+15</button><button class="btn" data-act="skipRest">Salta</button>'+(nx?'<span class="xs rd-n" id="rest-next">Poi: '+esc(nx)+'</span>':'')+'</div>';}
  return r+'<div class="wkbar"><button class="btn'+(w.quitAsk?' danger':'')+'" data-act="quitWk">'+(w.quitAsk?'Esci senza salvare?':'Esci')+'</button><div class="grow small"><b class="num">'+dn+'/'+tot+'</b> serie<div class="bar" style="margin-top:5px"><i style="width:'+pct(dn,tot)+'%"></i></div></div><button class="btn primary" data-act="finishWk"'+(dn?'':' disabled')+'>'+(coach?'Salva':'Completa')+'</button></div>';}
+function cFocus(){
+ const w=S.ui.wk;const c=wkC();const cur=wkCur(w);
+ const tot=w.items.reduce((s,i)=>s+i.sets.length,0),dn=w.items.reduce((s,i)=>s+i.sets.filter(x=>x.done).length,0);
+ const fi=Math.min(w.items.length-1,Math.max(0,w.fi!=null?w.fi:(cur?cur.i:w.items.length-1)));
+ let h='<div class="row" style="gap:14px">'+ring(tot?dn/tot:0,56,6,null,'<text x="28" y="33" text-anchor="middle" font-family="Nunito,system-ui" font-weight="900" font-size="13" fill="var(--ink)">'+pct(dn,tot)+'%</text>')+'<div class="grow"><p class="small muted">'+(w.key==='L'?'Allenamento libero':'Seduta '+w.key)+' · <span class="num" id="wk-time">'+dur((Date.now()-w.start)/60000)+'</span></p><h1 class="h2" style="font-size:22px">'+esc(w.name)+'</h1></div></div>';
+ h+='<div class="segbar" role="group" aria-label="Vista"><button data-act="wkView" data-v="focus" aria-pressed="true">Un esercizio alla volta</button><button data-act="wkView" data-v="lista" aria-pressed="false">Tutta la scheda</button></div>';
+ if(!w.items.length)return h+empty('Nessun esercizio in questa seduta.');
+ const it=w.items[fi];const e=exById(it.ex);const pl=it.plan;const l=lastSetsFor(c.id,it.ex);const best=maxKg(c.id,it.ex);
+ let j=it.sets.findIndex(s=>!s.done);const allDone=j<0;if(allDone)j=it.sets.length-1;const s=it.sets[j];const ls=l&&l.sets[j];
+ const noKg=e.mode==='Corpo libero'||e.mode==='Tempo';
+ h+='<div class="fxmap" role="group" aria-label="Esercizi">'+w.items.map((x,k)=>{const d=x.sets.every(z=>z.done);return '<button class="fxdot'+(k===fi?' on':'')+(d?' done':'')+'" data-act="wkGo" data-i="'+k+'" aria-label="Esercizio '+(k+1)+': '+esc(exById(x.ex).name)+(d?', completato':'')+'">'+(d?ic('check',14):(k+1))+'</button>';}).join('')+'</div>';
+ h+='<div class="ex fx'+(allDone?' alldone':' cur')+'" id="wkx-'+fi+'"><p class="xs muted fxk">Esercizio '+(fi+1)+' di '+w.items.length+' · serie '+(j+1)+' di '+it.sets.length+'</p>'+
+  '<div class="row between" style="align-items:flex-start"><h2 class="fxn">'+esc(e.name)+'</h2><span class="row" style="gap:2px"><button class="btn sm ghost mic'+(S.ui.listen===fi?' listening':'')+'" data-act="voice" data-v="'+fi+'" aria-label="Detta la serie a voce">'+ic('mic',18)+'</button><button class="btn sm ghost" data-act="toggleNote" data-v="'+fi+'" aria-label="Nota tecnica">'+ic('info',18)+'</button></span></div>'+
+  '<p class="small muted num">Obiettivo '+pl.rmin+'–'+pl.rmax+' rip. · RIR '+pl.rir+(best&&!noKg?' · record '+kgf(best)+' kg':'')+'</p>'+
+  (it.showNote?'<p class="note">'+esc(e.note||'Nessuna nota tecnica.')+'</p>':'')+
+  (pl.alt.length?'<div class="row wrap" style="gap:6px"><span class="xs muted row" style="gap:5px;width:100%">'+ic('swap',14)+' Macchina occupata?</span>'+[it.planEx||it.ex].concat(pl.alt).filter((x,k,arr)=>arr.indexOf(x)===k).map(a=>'<button class="chip alt" aria-pressed="'+(it.ex===a)+'" data-act="altPick" data-i="'+fi+'" data-v="'+a+'">'+esc(exById(a).name)+'</button>').join('')+'</div>':'')+
+  '<div class="fxsets">'+it.sets.map((z,k)=>'<span class="fxset'+(z.done?' done':'')+(k===j&&!allDone?' now':'')+'">'+(z.done?ic('check',12)+' ':'')+(z.kg!==''&&z.kg!=null?kgf(z.kg)+'×':'')+z.reps+'</span>').join('')+'</div>';
+ if(!allDone){
+  h+='<p class="xs muted" style="text-align:center">Ultima volta: '+(ls?(ls.kg!==''?kgf(ls.kg)+' kg × ':'')+ls.reps:'–')+'</p><div class="fxstep">'+
+   (noKg?'':'<div class="fxbox"><span class="xs muted">Kg</span><div class="row" style="gap:6px"><button class="fxpm" data-act="wkStep" data-i="'+fi+'" data-j="'+j+'" data-f="kg" data-v="-2.5" aria-label="Meno 2,5 kg">−</button><input class="fxin" type="text" inputmode="decimal" id="w-'+fi+'-'+j+'-kg" data-w="'+fi+','+j+',kg" value="'+(s.kg===''?'':kgf(s.kg))+'" aria-label="Kg"><button class="fxpm" data-act="wkStep" data-i="'+fi+'" data-j="'+j+'" data-f="kg" data-v="2.5" aria-label="Più 2,5 kg">+</button></div></div>')+
+   '<div class="fxbox"><span class="xs muted">'+(e.mode==='Tempo'?'Secondi':'Ripetizioni')+'</span><div class="row" style="gap:6px"><button class="fxpm" data-act="wkStep" data-i="'+fi+'" data-j="'+j+'" data-f="reps" data-v="-1" aria-label="Una in meno">−</button><input class="fxin" type="text" inputmode="numeric" id="w-'+fi+'-'+j+'-reps" data-w="'+fi+','+j+',reps" value="'+s.reps+'" aria-label="Ripetizioni"><button class="fxpm" data-act="wkStep" data-i="'+fi+'" data-j="'+j+'" data-f="reps" data-v="1" aria-label="Una in più">+</button></div></div></div>'+
+   '<button class="btn primary lg block fxgo'+(w.popped===fi+'-'+j?' pop':'')+'" data-act="setDone" data-i="'+fi+'" data-j="'+j+'" aria-pressed="false">'+ic('check',20)+' Serie '+(j+1)+' fatta</button>';
+ }else{
+  const nx=w.items.findIndex(x=>x.sets.some(z=>!z.done));
+  h+='<p class="fxok">'+ic('check',18)+' Esercizio completato</p>'+(nx>=0?'<button class="btn primary lg block" data-act="wkGo" data-i="'+nx+'">Vai a '+esc(exById(w.items[nx].ex).name)+'</button>':'<p class="small muted" style="text-align:center">Hai finito tutte le serie: tocca Completa.</p>');
+ }
+ h+='<div class="row between"><span class="restctl" role="group" aria-label="Recupero">'+ic('clock',15)+'<button data-act="restAdj" data-i="'+fi+'" data-v="-15" aria-label="Recupero più corto">−</button><b class="num" id="rc-'+fi+'">'+mmss(it.rest)+'</b><button data-act="restAdj" data-i="'+fi+'" data-v="15" aria-label="Recupero più lungo">+</button></span><span class="row" style="gap:4px"><button class="btn sm ghost" data-act="addSet" data-v="'+fi+'">'+ic('plus',14)+' Serie</button></span></div></div>';
+ h+='<div class="row between"><button class="btn" data-act="wkGo" data-i="'+(fi-1)+'"'+(fi>0?'':' disabled')+'>‹ Prima</button><button class="btn" data-act="wkGo" data-i="'+(fi+1)+'"'+(fi<w.items.length-1?'':' disabled')+'>Dopo ›</button></div>';
+ h+='<label class="f">Note per Aelis (facoltative)<textarea class="in" id="wk-note" data-bind="wkNote" placeholder="Com\'è andata, fastidi, dubbi…">'+esc(w.note||'')+'</textarea></label>';
+ return h;}
 function cLive(){
+ if(S.ui.wk&&!isCoachWk()&&S.ui.wk.view!=='lista')return cFocus();
  const w=S.ui.wk;const c=wkC();const coach=isCoachWk();const fn=esc(c.name.split(' ')[0]);
  const tot=w.items.reduce((s,i)=>s+i.sets.length,0),dn=w.items.reduce((s,i)=>s+i.sets.filter(x=>x.done).length,0);
  const cur=wkCur(w);
  let h='';
  if(coach)h+='<div class="coachband"><span class="av">'+esc(c.ini)+'</span><span class="grow"><b>Stai allenando '+fn+'</b><br><span class="xs">Pesi, ripetizioni e recuperi si salvano nel suo profilo e nel tuo.</span></span></div>';
  h+='<div class="row" style="gap:14px">'+ring(tot?dn/tot:0,64,7,null,'<text x="32" y="37" text-anchor="middle" font-family="Archivo,system-ui" font-weight="800" font-size="14" fill="var(--ink)">'+pct(dn,tot)+'%</text>')+'<div class="grow"><p class="small muted">'+(w.key==='L'?'Allenamento libero':'Seduta '+w.key)+' · in corso · <span class="num" id="wk-time">'+dur((Date.now()-w.start)/60000)+'</span></p><h1 class="h2" style="font-size:24px">'+esc(w.name)+'</h1></div></div>';
+ if(!coach)h+='<div class="segbar" role="group" aria-label="Vista"><button data-act="wkView" data-v="focus" aria-pressed="false">Un esercizio alla volta</button><button data-act="wkView" data-v="lista" aria-pressed="true">Tutta la scheda</button></div>';
  const msg=S.db.coachMsg[c.id];if(msg&&!coach)h+='<p class="quote small">'+esc(msg)+'</p>';
  if(!w.items.length)h+=empty('Nessun esercizio ancora: aggiungi il primo per iniziare.');
  h+=w.items.map((it,i)=>{const e=exById(it.ex);const pl=it.plan;const l=lastSetsFor(c.id,it.ex);const all=it.sets.every(s=>s.done);const best=maxKg(c.id,it.ex);const isCur=cur&&cur.i===i;const anyDone=it.sets.some(s=>s.done);
@@ -1250,7 +1287,7 @@ function cAltro(){
  const items=[['check','heart','Check della settimana','5 domande per Aelis',ph('P1')],['sfide','trophy','Sfide di gruppo','Classifiche e sfide di squadra',ph('P2')],['metamorfosi','leaf','La tua trasformazione','Le 4 fasi del tuo percorso',''],['community','users','Community','Condividi solo quello che scegli',ph('P2')],['privacy','lock','Privacy e dati','Cosa vedi, cosa condividi, i tuoi diritti','']];
  const HIDE=['info','booking','automazioni'];
  return '<h1 class="h2">Altro</h1><div class="list">'+items.filter(x=>!REAL||HIDE.indexOf(x[0])<0).map(x=>'<button class="li" data-act="open" data-v="'+x[0]+'"><span class="av">'+ic(x[1],18)+'</span><span class="grow"><span class="t">'+x[2]+'</span><br><span class="s">'+x[3]+'</span></span>'+x[4]+chev()+'</button>').join('')+'</div>'+
-  '<button class="card" style="text-align:left;cursor:pointer" data-act="openChat"><div class="row"><span class="av">'+ic('msg',18)+'</span><div class="grow"><p style="font-weight:650">Scrivi ad Aelis</p><p class="small muted">Chat privata dentro l\'app</p></div>'+(chatUnreadTotal()?'<span class="chip pink">'+chatUnreadTotal()+'</span>':chev())+'</div></button>'+accountHTML();
+  '<button class="card" style="text-align:left;cursor:pointer" data-act="openChat"><div class="row"><span class="av">'+ic('msg',18)+'</span><div class="grow"><p style="font-weight:650">Scrivi ad Aelis</p><p class="small muted">Chat privata dentro l\'app</p></div>'+(chatUnreadTotal()?'<span class="chip pink">'+chatUnreadTotal()+'</span>':chev())+'</div></button>'+themeHTML()+accountHTML();
 }
 const ONB=[['goal','Qual è il tuo obiettivo principale?','text','Es. sentirmi più forte, tonificare, perdere qualche chilo'],
  ['why','Perché è importante per te, adesso?','text','Quello che ti motiva davvero'],
@@ -1628,9 +1665,14 @@ const A={
   S.ui.sheet=null;S.ui.wkq='';render();toast((s.mode==='swap'?'Cambiato con ':'Aggiunto: ')+exById(d.id).name);
   if(s.mode!=='swap')setTimeout(()=>{const el=document.getElementById('wkx-'+(w.items.length-1));if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});},60);},
  hsAll(){S.ui.hsAll=!S.ui.hsAll;render();},
+ setTheme(d){try{localStorage.setItem(THK,d.v);}catch(e){}applyTheme(d.v);render();},
+ wkView(d){S.ui.wk.view=d.v;S.ui.wk.fi=null;render();go();},
+ wkGo(d){const w=S.ui.wk;const i=+d.i;if(i<0||i>=w.items.length)return;w.fi=i;render();go();},
+ wkStep(d){const s=S.ui.wk.items[+d.i].sets[+d.j];const f=d.f;let v=(+s[f]||0)+(+d.v);v=Math.max(0,f==='kg'?Math.round(v*2)/2:Math.round(v));s[f]=v;if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}render();},
  setDone(d){const w=S.ui.wk;const it=w.items[+d.i];const s=it.sets[+d.j];s.done=!s.done;w.popped=s.done?d.i+'-'+d.j:null;w.quitAsk=false;beepPrep();
   if(s.done){const rs=+it.rest||0;const last=!wkCur(w);w.rest=rs>0&&!last?{until:Date.now()+rs*1000,total:rs,i:+d.i}:null;if(navigator.vibrate)try{navigator.vibrate(15);}catch(e){}}
   render();
+  if(s.done&&it.sets.every(x=>x.done)&&w.view!=='lista'&&w.by!=='coach'){w.fi=null;}
   if(s.done&&it.sets.every(x=>x.done)){const cur=wkCur(w);if(cur)setTimeout(()=>{const el=document.getElementById('wkx-'+cur.i);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});},80);}},
  addSet(d){const it=S.ui.wk.items[+d.v];const last=it.sets[it.sets.length-1];it.sets.push({kg:last.kg,reps:last.reps,rir:last.rir,done:false});render();},
  toggleNote(d){const it=S.ui.wk.items[+d.v];it.showNote=!it.showNote;render();},

@@ -689,6 +689,29 @@ h2.sec .lnk{padding-block:10px;margin-block:-10px}
  .restdock .rd-n{padding-left:52px}
  .hello{font-size:29px}
 }
+/* ===== Modalità focus dell'allenamento ===== */
+.fxmap{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fxdot{width:40px;height:40px;border-radius:50%;border:0;background:var(--clay);box-shadow:var(--clay-sm);font-weight:800;color:var(--muted);display:grid;place-items:center;transition:transform .35s var(--spring)}
+.fxdot.on{background:var(--clay-btn);color:#fff;box-shadow:var(--clay-btn-sh);transform:scale(1.1)}
+.fxdot.done{color:var(--good)}.fxdot.done.on{color:#fff}
+.ex.fx{padding:16px;gap:10px}
+.fxdot{width:36px;height:36px}
+.fxn{font-size:23px!important}
+.fxk{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.fxn{margin:0;font-family:var(--display);font-weight:900;font-size:26px;line-height:1.1}
+.fxsets{display:flex;gap:6px;flex-wrap:wrap}
+.fxset{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--clay);box-shadow:var(--clay-in);color:var(--muted);font-variant-numeric:tabular-nums}
+.fxset.done{background:var(--good-bg);color:var(--good);box-shadow:none}
+.fxset.now{box-shadow:0 0 0 2px var(--accent-ink);color:var(--ink)}
+.fxstep{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.fxbox{background:var(--clay);box-shadow:var(--clay-in);border-radius:22px;padding:8px 6px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fxpm{width:44px;height:44px;border-radius:16px;border:0;background:var(--clay);box-shadow:var(--clay-sm);font-size:24px;font-weight:800;color:var(--ink);flex:none;transition:transform .3s var(--spring)}
+.fxpm:active{transform:scale(.86);box-shadow:var(--clay-in)}
+.fxin{width:100%;min-width:0;max-width:64px;text-align:center;border:0;background:transparent;font-family:var(--display);font-weight:900;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;padding:0}
+.fxin:focus{outline:2px solid var(--accent-ink);border-radius:10px}
+.fxgo{min-height:64px;font-size:18px;border-radius:24px}
+.fxgo.pop{animation:squish .5s var(--spring)}
+.fxok{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--good);font-weight:800;font-size:17px}
 </style>
 </head>
 <body>
